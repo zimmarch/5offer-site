@@ -287,49 +287,48 @@ section{position:relative}
 .legal{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.6}
 
 /* reveal */
-/* challenge: piggy bank */
-.ch-card{position:relative;background:var(--ink-2);color:var(--paper);border-radius:24px;padding:52px;box-shadow:var(--shadow);overflow:hidden}
-.ch-card::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--harlequin) 0 0/12px 12px repeat-x,var(--red)}
-.ch-card .eyebrow{color:var(--coral)}
-.ch-card .h2{color:var(--paper)}
-.ch-card .lead{color:#C9BFB6;max-width:440px}
-.ch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
-.ch-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:18px}
-.ch-amount b{font-weight:800;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.03em;color:var(--coral);white-space:nowrap}
-.ch-amount > span{font-weight:700;font-size:clamp(17px,2vw,22px);color:#B9AFA6;white-space:nowrap}
-.ch-bar{--coin:46px;--fill-min:calc(var(--coin) / 2 - 5.5px);position:relative;height:40px;border-radius:999px;background:#3A3230;border:1.5px solid #4A403C;padding:4px}
-.ch-fill{position:relative;height:100%;width:var(--fill-min);border-radius:999px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--paper) 14px 28px);background-size:40px 40px;animation:ch-run 1.6s linear infinite;transition:width 1.8s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 -6px 10px rgba(0,0,0,.18)}
-.ch-card.on .ch-fill,html:not(.anim) .ch-fill{width:max(var(--fill-min),var(--p,0%))}
-.ch-coin{position:absolute;right:calc(var(--coin) / -2);top:50%;width:var(--coin);height:var(--coin);margin-top:calc(var(--coin) / -2);border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE08A,#E0A526 60%,#B57A12);border:2px solid #7A4E0A;display:grid;place-items:center;font-weight:800;color:#6B430A;font-size:20px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
-.ch-goal{position:absolute;right:-6px;top:-62px;width:76px;pointer-events:none}
-.ch-marks{position:relative;height:20px;margin:12px 5.5px 0;font-size:13px;font-weight:700;color:#8F857D;letter-spacing:.04em}
-.ch-marks span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}
-.ch-marks span:nth-child(1){left:0;transform:none}
-.ch-marks span:nth-child(2){left:25%}
-.ch-marks span:nth-child(3){left:50%}
-.ch-marks span:nth-child(4){left:75%}
-.ch-marks span:nth-child(5){right:0;transform:none}
-.ch-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
-.ch-stats div{background:#332B28;border:1px solid #463C38;border-radius:14px;padding:20px 22px}
-.ch-stats b{display:block;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.1;white-space:nowrap}
-.ch-stats span{display:block;color:#B9AFA6;font-size:14px;margin-top:6px}
-.ch-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
-.ch-cta p{font-weight:700;font-size:18px;max-width:560px}
-.ch-cta p span{color:var(--coral)}
-@keyframes ch-run{to{background-position:40px 0}}
+/* Calculators */
+.block.calc-block{padding-top:0}
+.calc-panel{position:relative;overflow:hidden;padding:48px;background:var(--ink-2);color:var(--paper);border-radius:24px;box-shadow:var(--shadow)}
+.calc-panel::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:var(--harlequin) 0 0/12px 12px repeat-x,var(--paper)}
+.calc-panel .eyebrow{color:#ff897f}
+.calc-panel .lead{color:#e1d9d0;max-width:none;margin:14px 0 32px}
+.calc-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.calc-link{display:flex;gap:20px;align-items:center;position:relative;border-radius:var(--radius);color:var(--ink);background:var(--paper);padding:23px 46px 23px 20px;transition:background .2s}
+.calc-link img{width:78px;height:78px;flex:none;object-fit:contain;transform:rotate(-7deg);transition:transform .2s}
+.calc-link:nth-child(even) img{transform:rotate(6deg)}
+.calc-link strong{display:block;font-size:22px;line-height:1.2;letter-spacing:-.02em;margin-bottom:7px;color:var(--ink);font-weight:800}
+.calc-link span{color:var(--ink-soft);line-height:1.45;font-size:16px}
+.calc-link::after{content:"↗";position:absolute;right:18px;top:13px;font-size:24px;font-weight:700;color:var(--red);line-height:1}
+.calc-link:is(:hover,:focus-visible){background:var(--blush)}
+.calc-link:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .calc-link:is(:hover,:focus-visible) img{transform:rotate(0) scale(1.06)}
+}
+
 .anim .rv-in{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .anim .rv-in.on{opacity:1;transform:none}
 
 
 /* responsive */
+@media (max-width:1160px){
+  .nav{gap:18px;margin-left:0}
+  .hdr .wrap{gap:18px}
+}
 @media (max-width:1080px){
-  .nav{display:none}
   .phone{display:none}
+  .calc-panel{padding:42px 28px 32px}
+  .calc-link{gap:14px;padding:20px 34px 20px 16px}
+  .calc-link img{width:62px;height:62px}
+  .calc-link strong{font-size:20px}
   .help{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
   html{scroll-padding-top:76px}
+  .nav{display:none}
+  .calc-links{grid-template-columns:1fr}
+  .calc-link img{width:72px;height:72px}
   .hdr .wrap{height:66px}
   .logo img{height:28px}
   .hdr .btn,.hdr .tg{display:none}
@@ -365,13 +364,19 @@ section{position:relative}
   .why:nth-last-child(-n+2){border-bottom:0}
   .c-card{grid-template-columns:1fr;padding:40px 28px}
   .nego{grid-template-columns:1fr}
-  .ch-card{padding:44px 26px 32px}
-  .ch-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:30px}
   .nego-text{padding:28px 24px 32px}
   .block.contacts{padding:56px 0 10px}
 }
 @media (max-width:620px){
-  .ch-bar{--coin:32px}
+  .calc-panel{padding:35px 14px 16px}
+  .calc-panel .h2{font-size:clamp(23px,6.6vw,34px)}
+  .calc-panel .lead{font-size:16px;margin:12px 0 24px}
+  .calc-links{gap:10px}
+  .calc-link{gap:12px;padding:17px 26px 17px 10px}
+  .calc-link img{width:clamp(42px,13vw,64px);height:auto}
+  .calc-link::after{font-size:19px;right:10px;top:14px}
+  .calc-link strong{font-size:18px;text-wrap:balance}
+  .calc-link span{font-size:14px}
   .tg-card{padding:26px 22px}
   body{font-size:16px}
   .wrap{padding:0 16px}
@@ -391,15 +396,9 @@ section{position:relative}
   .ticket strong{font-size:17px}
   .c-card{padding:34px 22px 34px 22px}
   .c-card::after{width:10px;background-size:10px 10px}
-  .ch-card{padding:40px 18px 28px}
-  .ch-stats{grid-template-columns:1fr}
-  .ch-marks span:nth-child(2),.ch-marks span:nth-child(4){display:none}
-  .ch-goal{width:58px;top:-50px}
-  .ch-cta .btn{width:100%}
   .nego-text .btn{align-self:stretch}
 }
 @media (prefers-reduced-motion:reduce){
-  .ch-fill{animation:none;transition:none}
   html{scroll-behavior:auto}
   .marquee-track{animation:none}
   .anim .rv-in{opacity:1;transform:none;transition:none}
@@ -415,7 +414,7 @@ section{position:relative}
       <a href="#tarif">Тарифы</a>
       <a href="#4steps">4 шага</a>
       <a href="#feedback">Отзывы</a>
-      <a href="#challenge">Копилка</a>
+      <a href="severance/">Калькуляторы</a>
       <a href="#consult">Запись</a>
     </nav>
     <div class="hdr-right">
@@ -429,7 +428,7 @@ section{position:relative}
     <a href="#tarif">Тарифы <i class="dia"></i></a>
     <a href="#4steps">4 шага <i class="dia"></i></a>
     <a href="#feedback">Отзывы <i class="dia"></i></a>
-    <a href="#challenge">Копилка <i class="dia"></i></a>
+    <a href="severance/">Калькуляторы <i class="dia"></i></a>
     <a href="#consult">Запись <i class="dia"></i></a>
     <a href="https://t.me/it5offer" target="_blank" rel="noopener">Telegram <i class="dia"></i></a>
     <a class="btn btn-red" href="#consult">Консультация</a>
@@ -496,27 +495,29 @@ section{position:relative}
   </div>
 </section>
 
-<section class="block" id="challenge" data-goal="20000000" data-current="5245000" data-deadline="2027-01-01T00:00:00+03:00">
+<section class="block calc-block" id="calculators" aria-labelledby="calc-title">
   <div class="wrap">
-    <div class="ch-card rv-in">
-      <div class="ch-head">
-        <div><span class="eyebrow">Челлендж до Нового года</span><h2 class="h2">Копилка<br>на 20 миллионов</h2></div>
-        <p class="lead">Складываем все суммы, которые наши клиенты получают от работодателей. Старт — 1 ноября 2026 года, цель — 20 000 000 ₽ до 1 января 2027 года.</p>
-      </div>
-      <div class="ch-amount"><b><span data-ch="current">5 245 000</span> ₽</b><span>из 20 000 000 ₽</span></div>
-      <div class="ch-bar" role="progressbar" aria-label="Собрано в копилку" aria-valuemin="0" aria-valuemax="20000000" aria-valuenow="5245000">
-        <img class="ch-goal" src="assets/emoji/stars-gold.webp" alt="" loading="lazy">
-        <div class="ch-fill"><span class="ch-coin"></span></div>
-      </div>
-      <div class="ch-marks" aria-hidden="true"><span>0</span><span>5 млн</span><span>10 млн</span><span>15 млн</span><span>20 млн</span></div>
-      <div class="ch-stats">
-        <div><b data-ch="pct">26%</b><span>цели уже собрано</span></div>
-        <div><b data-ch="left">14 755 000 ₽</b><span>осталось собрать</span></div>
-        <div><b data-ch="days">—</b><span data-ch="days-label">до Нового года</span></div>
-      </div>
-      <div class="ch-cta">
-        <p>Каждая выплата клиенту — в копилку. <span>Ваша компенсация тоже может туда попасть.</span></p>
-        <a class="btn btn-red" href="#consult">Хочу получить компенсацию →</a>
+    <div class="calc-panel rv-in">
+      <span class="eyebrow">Бесплатно</span>
+      <h2 class="h2" id="calc-title">Рабочие калькуляторы</h2>
+      <p class="lead">Сверьте суммы с расчётным листком и сохраните расчёт в Word.</p>
+      <div class="calc-links">
+        <a class="calc-link" href="severance/#vacation">
+          <img src="assets/emoji/calendar.webp" alt="" width="78" height="78" loading="lazy">
+          <span><strong>Отпускные на 2027 год</strong>Укажите даты и оклад или средний дневной заработок.</span>
+        </a>
+        <a class="calc-link" href="severance/#extra">
+          <img src="assets/emoji/laptop.webp" alt="" width="78" height="78" loading="lazy">
+          <span><strong>Переработки</strong>Рассчитайте стоимость часа и доплату за работу сверх нормы.</span>
+        </a>
+        <a class="calc-link" href="severance/#severance">
+          <img src="assets/emoji/money-bag.webp" alt="" width="78" height="78" loading="lazy">
+          <span><strong>Выходное пособие</strong>Узнайте, сколько останется на руках после вычета НДФЛ.</span>
+        </a>
+        <a class="calc-link" href="severance/#coefficient">
+          <img src="assets/emoji/scales.webp" alt="" width="78" height="78" loading="lazy">
+          <span><strong>Районный коэффициент</strong>Проверьте размер доплаты по месту работы.</span>
+        </a>
       </div>
     </div>
   </div>
@@ -758,6 +759,7 @@ section{position:relative}
       <a href="#tarif">Тарифы</a>
       <a href="#4steps">4 шага</a>
       <a href="#feedback">Отзывы</a>
+      <a href="severance/">Калькуляторы</a>
       <a href="politics/">Политика конфиденциальности</a>
       <a href="oferta/">Договор оферта</a>
       <a href="https://www.instagram.com/kate_5offer/" target="_blank" rel="noopener">Instagram*</a>
@@ -801,39 +803,6 @@ section{position:relative}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function fmt(n){return n.toLocaleString('ru-RU').replace(/[  ]/g,' ');}
-
-  // challenge piggy bank: the amount lives in challenge.json (the Telegram bot updates it),
-  // data-current on #challenge is the fallback until it loads
-  var ch=document.getElementById('challenge');
-  if(ch){
-    var goal=+ch.dataset.goal, q=function(s){return ch.querySelector('[data-ch="'+s+'"]');}, shown=null;
-    var plural=function(n){var a=n%10,b=n%100;return a===1&&b!==11?'день':a>=2&&a<=4&&(b<10||b>=20)?'дня':'дней';};
-    var renderCh=function(cur){
-      if(cur===shown)return;
-      shown=cur;
-      var pct=Math.min(100,cur/goal*100);
-      ch.style.setProperty('--p',pct.toFixed(2)+'%');
-      ch.querySelector('.ch-bar').setAttribute('aria-valuenow',cur);
-      var curEl=q('current'); curEl.textContent=fmt(cur); if(cur>0) curEl.dataset.count=cur;
-      q('pct').textContent=(pct>0&&pct<1?pct.toFixed(1):Math.floor(pct))+'%';
-      q('left').textContent=fmt(Math.max(0,goal-cur))+' ₽';
-      var days=Math.ceil((new Date(ch.dataset.deadline)-new Date())/864e5);
-      if(days>0){q('days').textContent=days+' '+plural(days);}
-      else{q('days').textContent=cur>=goal?'Цель взята!':'Финиш';q('days-label').textContent='челлендж завершён';}
-    };
-    var lastCh=0;
-    var loadCh=function(){
-      if(document.hidden||Date.now()-lastCh<30000)return;
-      lastCh=Date.now();
-      fetch('challenge.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-        if(d&&Number.isFinite(d.current)&&d.current>=0)renderCh(d.current);
-      }).catch(function(){});
-    };
-    renderCh(Math.max(0,+ch.dataset.current||0));
-    loadCh();
-    setInterval(loadCh,60000);
-    document.addEventListener('visibilitychange',loadCh);
-  }
 
   // reveal on scroll + count-up
   function count(el){
