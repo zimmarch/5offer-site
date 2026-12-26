@@ -68,19 +68,20 @@ section{position:relative}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(242,238,230,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
 .hdr.scrolled{border-bottom-color:var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
-.logo img{height:34px;width:auto}
-.nav{display:flex;gap:28px;margin-left:12px}
+.hdr .wrap{display:flex;align-items:center;gap:16px;height:76px}
+.logo{flex:none}
+.logo img{height:32px;width:auto}
+.nav{display:flex;gap:16px;white-space:nowrap}
 .nav a{font-weight:600;font-size:15px;color:var(--ink-soft);position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;background:var(--red);transform:translateX(-50%) rotate(45deg) scale(0);transition:transform .2s}
 .nav a:hover{color:var(--ink)}
 .nav a:hover::after{transform:translateX(-50%) rotate(45deg) scale(1)}
-.hdr-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:12px}
 .phone{font-weight:700;font-size:15px;white-space:nowrap}
 .tg{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--edge);transition:background .2s,color .2s}
 .tg:hover{background:var(--ink);color:var(--paper)}
 .tg svg{width:18px;height:18px}
-.hdr .btn{min-height:44px;padding:0 22px;font-size:15px}
+.hdr .btn{min-height:44px;padding:0 16px;font-size:15px}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);place-items:center}
 .burger span{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:transform .2s}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:transform .2s,top .2s}
@@ -294,6 +295,7 @@ section{position:relative}
 .calc-panel .eyebrow{color:#ff897f}
 .calc-panel .lead{color:#e1d9d0;max-width:none;margin:14px 0 32px}
 .calc-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.statement-link{grid-column:1/-1}
 .calc-link{display:flex;gap:20px;align-items:center;position:relative;border-radius:var(--radius);color:var(--ink);background:var(--paper);padding:23px 46px 23px 20px;transition:background .2s}
 .calc-link img{width:78px;height:78px;flex:none;object-fit:contain;transform:rotate(-7deg);transition:transform .2s}
 .calc-link:nth-child(even) img{transform:rotate(6deg)}
@@ -311,12 +313,11 @@ section{position:relative}
 
 
 /* responsive */
-@media (max-width:1160px){
-  .nav{gap:18px;margin-left:0}
-  .hdr .wrap{gap:18px}
+@media (max-width:1159px){
+  .phone{display:none}
 }
 @media (max-width:1080px){
-  .phone{display:none}
+  .nav{gap:14px}
   .calc-panel{padding:42px 28px 32px}
   .calc-link{gap:14px;padding:20px 34px 20px 16px}
   .calc-link img{width:62px;height:62px}
@@ -324,21 +325,23 @@ section{position:relative}
   .help{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:900px){
+@media (max-width:1000px){
   html{scroll-padding-top:76px}
   .nav{display:none}
-  .calc-links{grid-template-columns:1fr}
-  .calc-link img{width:72px;height:72px}
   .hdr .wrap{height:66px}
   .logo img{height:28px}
   .hdr .btn,.hdr .tg{display:none}
   .burger{display:grid}
-  .mnav{display:block;position:fixed;inset:66px 0 auto 0;background:var(--bg);border-bottom:1.5px solid var(--edge);padding:12px 24px 28px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.2s}
+  .mnav{display:block;position:fixed;inset:66px 0 auto 0;max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-bottom:1.5px solid var(--edge);padding:12px 24px 28px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.2s}
   .menu-open .mnav{transform:none;opacity:1;visibility:visible}
   .mnav a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:20px}
   .mnav a .dia{width:8px;height:8px}
   .mnav .btn{margin-top:22px;width:100%}
   .mnav .m-phone{display:block;text-align:center;margin-top:16px;font-weight:700;border:0}
+}
+@media (max-width:900px){
+  .calc-links{grid-template-columns:1fr}
+  .calc-link img{width:72px;height:72px}
   .hero{padding:32px 0 10px}
   .hero .wrap{grid-template-columns:1fr;gap:44px}
   .hero-art{justify-self:center;max-width:420px}
@@ -415,6 +418,7 @@ section{position:relative}
       <a href="#4steps">4 шага</a>
       <a href="#feedback">Отзывы</a>
       <a href="severance/">Калькуляторы</a>
+      <a href="statements/">Конструктор заявлений</a>
       <a href="#consult">Запись</a>
     </nav>
     <div class="hdr-right">
@@ -429,6 +433,7 @@ section{position:relative}
     <a href="#4steps">4 шага <i class="dia"></i></a>
     <a href="#feedback">Отзывы <i class="dia"></i></a>
     <a href="severance/">Калькуляторы <i class="dia"></i></a>
+    <a href="statements/">Конструктор заявлений <i class="dia"></i></a>
     <a href="#consult">Запись <i class="dia"></i></a>
     <a href="https://t.me/it5offer" target="_blank" rel="noopener">Telegram <i class="dia"></i></a>
     <a class="btn btn-red" href="#consult">Консультация</a>
@@ -499,9 +504,13 @@ section{position:relative}
   <div class="wrap">
     <div class="calc-panel rv-in">
       <span class="eyebrow">Бесплатно</span>
-      <h2 class="h2" id="calc-title">Рабочие калькуляторы</h2>
-      <p class="lead">Сверьте суммы с расчётным листком и сохраните расчёт в Word.</p>
+      <h2 class="h2" id="calc-title">Калькуляторы и заявления</h2>
+      <p class="lead">Проверьте выплаты или подготовьте заявление работодателю.</p>
       <div class="calc-links">
+        <a class="calc-link statement-link" href="statements/">
+          <img src="assets/emoji/hand-pen.webp" alt="" width="78" height="78" loading="lazy">
+          <span><strong>Конструктор заявлений</strong>Выберите один из восьми шаблонов, заполните поля и скачайте заявление в Word или PDF.</span>
+        </a>
         <a class="calc-link" href="severance/#vacation">
           <img src="assets/emoji/calendar.webp" alt="" width="78" height="78" loading="lazy">
           <span><strong>Отпускные на 2027 год</strong>Укажите даты и оклад или средний дневной заработок.</span>
@@ -760,6 +769,7 @@ section{position:relative}
       <a href="#4steps">4 шага</a>
       <a href="#feedback">Отзывы</a>
       <a href="severance/">Калькуляторы</a>
+      <a href="statements/">Конструктор заявлений</a>
       <a href="politics/">Политика конфиденциальности</a>
       <a href="oferta/">Договор оферта</a>
       <a href="https://www.instagram.com/kate_5offer/" target="_blank" rel="noopener">Instagram*</a>
